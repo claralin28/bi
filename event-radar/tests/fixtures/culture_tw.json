@@ -1,0 +1,8 @@
+[
+ {"UID":"u1","title":"超人力霸王 60 週年特展","startDate":"2027/02/10","endDate":"2027/05/02","showUnit":"某某策展公司",
+  "masterUnit":["某某策展公司"],"descriptionFilterHtml":"<p>展區設有周邊商品販售區</p>","sourceWebPromote":"https://example.org/ultraman",
+  "showInfo":[{"time":"2027/02/10 10:00:00","location":"高雄市鹽埕區大勇路1號","locationName":"駁二藝術特區","price":"350"}]},
+ {"UID":"u2","title":"當代水墨聯展","startDate":"2027/01/01","endDate":"2027/02/01","showUnit":"某美術館","masterUnit":[],
+  "descriptionFilterHtml":"水墨作品","sourceWebPromote":"https://example.org/ink",
+  "showInfo":[{"location":"台北市","locationName":"某美術館","price":""}]}
+]

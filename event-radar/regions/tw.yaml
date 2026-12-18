@@ -1,0 +1,118 @@
+# ─────────────────────────────────────────────────────────────
+# 活動雷達｜台灣設定檔
+# 地區差異都集中在這裡；程式碼各地區共用。
+# 要開新地區（例如香港）：複製這份為 regions/hk.yaml 再修改即可。
+# ─────────────────────────────────────────────────────────────
+
+region: tw
+display_name: 台灣
+timezone: Asia/Taipei
+language: zh-TW
+
+# IP 清單檔（相對於 event-radar/ 資料夾）
+ip_list: ip_list.yaml
+
+# ── 寄信 ──────────────────────────────────────────────────────
+# 收件人「不寫在這裡」，放在 GitHub Secrets 的 RADAR_RECIPIENTS。
+# 程式會硬性檢查：每個收件人與寄件人都必須屬於下列網域，否則整封不寄。
+email:
+  allowed_domains: ["sakasaka.com"]
+  max_recipients: 3
+  subject_prefix: "[活動雷達 TW]"
+
+# ── AI 判斷 ───────────────────────────────────────────────────
+llm:
+  model: claude-opus-5-5
+  effort: low                 # 分類工作不需要深度思考，用 low 省成本
+  batch_size: 8               # 一次請 AI 判斷幾筆
+  max_items_per_run: 80       # 每次執行最多送幾筆給 AI（成本上限）
+  server_side_fallback: true  # AI 婉拒時自動改由備援模型處理
+
+# ── 活動判斷用詞（標題或內文出現才算「可能是活動」）──────────
+event_terms:
+  - 展覽
+  - 特展
+  - 主題展
+  - 巡迴展
+  - 快閃
+  - 快閃店
+  - 期間限定
+  - 限定店
+  - 主題店
+  - 主題咖啡
+  - 聯名咖啡
+  - 博覽會
+  - 動漫展
+  - 開展
+  - 展期
+  - pop-up
+  - popup
+  - pop up
+  - exhibition
+
+# ── 主辦單位觀察名單（新聞搜尋也會搜這些名字）──────────────
+# 建議請熟悉通路的同事補充；名單越準，越早抓到官宣。
+organizers_watchlist:
+  - 木棉花
+  - 時藝多媒體
+  - 聯合數位文創
+
+# ── 主要展館（評分「規模」用；出現在地點欄位會加分）────────
+major_venues:
+  - 華山
+  - 松山文創
+  - 松菸
+  - 駁二
+  - 高雄展覽館
+  - 世貿
+  - 南港展覽館
+  - 中正紀念堂
+  - 國立臺灣博物館
+  - 國立台灣博物館
+  - 衛武營
+  - 新光三越
+  - 微風
+  - 京站
+  - 統一時代
+  - 台中國家歌劇院
+  - 臺中國家歌劇院
+
+# ── 資料來源 ──────────────────────────────────────────────────
+# 每個來源都會先檢查 robots.txt；被禁止就跳過並記錄在 log。
+sources:
+  - id: news
+    label: 新聞
+    type: news_rss
+    enabled: true
+    # provider: google（Google News RSS）或 bing（Bing News RSS，備援）
+    provider: google
+    hl: zh-TW
+    gl: TW
+    ceid: "TW:zh-Hant"
+    lookback: 7d              # 每次搜最近幾天的新聞（重疊沒關係，會去重）
+    # 每個 IP 會組成：「(IP別名1 OR 別名2) (展覽 OR 特展 OR 快閃 ...)」
+    query_event_terms: ["展覽", "特展", "快閃", "期間限定", "主題展", "巡迴展"]
+
+  - id: culture_tw
+    label: 文化部開放資料
+    type: culture_tw
+    enabled: true
+    # 文化部「藝文活動」開放資料，category=6 為展覽
+    url: "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=6"
+
+  - id: kktix
+    label: KKTIX
+    type: feed
+    enabled: true
+    # ⚠️ 待第一次實跑驗證；若網址失效，改成可用的 feed 或關掉
+    urls:
+      - "https://kktix.com/events.atom"
+
+  - id: gnn
+    label: 巴哈姆特 GNN
+    type: link_list
+    enabled: true
+    # ⚠️ 巴哈姆特 GNN 官方 RSS 網址未確認，先抓新聞列表頁的文章連結
+    urls:
+      - "https://gnn.gamer.com.tw/"
+    link_pattern: "gnn\\.gamer\\.com\\.tw/detail\\.php\\?sn=\\d+"

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+out/
+.env
+# 資料庫刻意要 commit（GitHub Actions 靠它記住已通知過哪些活動）
+!data/*.sqlite

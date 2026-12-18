@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────
+# IP／品牌清單
+#   tier: core    → 核心 IP（我們有代理或有貨），評分權重最高
+#   tier: related → 相關 IP
+#   aliases       → 比對用的別名（中英文、作品名、角色名都可以）
+# 比對不分大小寫。別名太短或太通用（例如「星」）會造成誤判，請避免。
+# ─────────────────────────────────────────────────────────────
+
+ips:
+  # ── 核心 IP ──
+  - name: Marvel
+    tier: core
+    aliases: [Marvel, 漫威, 復仇者聯盟, Avengers, 鋼鐵人, Iron Man, 蜘蛛人, Spider-Man, 美國隊長, 死侍, Deadpool]
+
+  - name: CardFun
+    tier: core
+    aliases: [CardFun]   # ⚠️ placeholder：請補上 CardFun 的中文名稱、產品線名稱
+
+  - name: Bushiroad
+    tier: core
+    aliases: [Bushiroad, BanG Dream, 邦邦, Weiss Schwarz, 黑白雙翼, Cardfight, 卡片戰鬥先導者, Vanguard, 少女歌劇, Revue Starlight, Shadowverse Evolve]   # ⚠️ 請確認哪些產品線算在內
+
+  # ── 相關 IP ──
+  - name: Disney
+    tier: related
+    aliases: [Disney, 迪士尼, 米奇, Mickey, 史迪奇, Stitch, 冰雪奇緣, Frozen, 小熊維尼]
+
+  - name: Pixar
+    tier: related
+    aliases: [Pixar, 皮克斯, 玩具總動員, Toy Story, 腦筋急轉彎, Inside Out, 怪獸電力公司, 天外奇蹟, 海底總動員]
+
+  - name: Lorcana
+    tier: related
+    aliases: [Lorcana, 洛卡納]
+
+  - name: Pokémon
+    tier: related
+    aliases: [Pokémon, Pokemon, 寶可夢, 皮卡丘, Pikachu]
+
+  - name: Ultraman
+    tier: related
+    aliases: [Ultraman, 超人力霸王, 鹹蛋超人, 奧特曼]
